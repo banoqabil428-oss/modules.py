@@ -1,0 +1,50 @@
+users = []
+
+while True:
+
+    print("\n===== USER MANAGEMENT SYSTEM =====")
+    print("1. Registration")
+    print("2. Login")
+    print("3. Exit")
+
+    choice = input("Enter your choice: ")
+
+    if choice == "1":
+
+        print("\n===== USER REGISTRATION =====")
+
+        username = input("Enter Username: ")
+        email = input("Enter Email: ")
+        password = input("Enter Password: ")
+
+        user = [username, email, password]
+        users.append(user)
+
+        print("Registration Successful!")
+
+    elif choice == "2":
+
+        print("\n===== USER LOGIN =====")
+
+        username = input("Enter Username: ")
+        password = input("Enter Password: ")
+
+        found = False
+
+        for user in users:
+            if user[0] == username and user[2] == password:
+                print("Login Successful!")
+                print("Welcome", username)
+                found = True
+                break
+
+        if not found:
+            print("Invalid Username or Password!")
+
+    elif choice == "3":
+
+        print("Thank You!")
+        break
+
+    else:
+        print("Invalid Choice! Try Again.")
